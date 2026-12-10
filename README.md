@@ -32,7 +32,7 @@ Handle → Business Discovery lookup (or 3 screenshots) → Claude vision scores
 
 ## Handoff for Jaideep's team (Dec 2026)
 
-**Live at:** mindvalley.com/summit/socialmedia/rate-my-instagram (Storyblok 60579, story 250614958630207: Page → Column → RawHTMLWithComponents framing the Kessel app https://ig-audit-a48e-jdtcvngavq-as.a.run.app full-screen). **/summit/socialmedia/quiz** (story 250608244198356) is published with identical content but the mindvalley.com frontend cached a 404 for that path (it was requested seconds after publish). Decision (10 Dec): /rate-my-instagram is the main URL, so /quiz isn't needed (the duplicate story can be unpublished).
+**Live at:** mindvalley.com/summit/socialmedia/rate-my-instagram (Storyblok 60579, story 250614958630207: Page → Column → RawHTMLWithComponents framing the Kessel app https://ig-audit-live-f51b-jdtcvngavq-as.a.run.app (project ig-audit-live f51b3847, WITH Postgres; the old ig-audit a48e4424 is retired) full-screen). **/summit/socialmedia/quiz** (story 250608244198356) is published with identical content but the mindvalley.com frontend cached a 404 for that path (it was requested seconds after publish). Decision (10 Dec): /rate-my-instagram is the main URL, so /quiz isn't needed (the duplicate story can be unpublished).
 
 **AI:** runs on Gemini (`AI_PROVIDER=gemini`, `GEMINI_MODEL=gemini-pro-latest`, Mindvalley Gemini key in Kessel secret `GEMINI_API_KEY`). To move to Mindvalley's Claude: the company already pays for Claude via Vertex (Muley). Either set `AI_PROVIDER=anthropic` + `ANTHROPIC_API_KEY`, or add a Vertex call (grant the Kessel Cloud Run service account roles/aiplatform.user via #mv-infra-ops-support).
 
