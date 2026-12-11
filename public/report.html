@@ -31,7 +31,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .top .dots{position:absolute;right:-40px;bottom:-40px;width:380px;height:380px;color:var(--butter);opacity:.3;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 0/12px 12px;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
 .bar{position:relative;display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
 .bar img{height:18px;display:block}
-.bar span{font-size:13px;font-weight:600;border:1.5px solid rgba(251,247,240,.6);border-radius:999px;padding:5px 12px}
+.bar span{white-space:nowrap;font-size:13px;font-weight:600;border:1.5px solid rgba(251,247,240,.6);border-radius:999px;padding:5px 12px}
 .who{position:relative;display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .av{width:64px;height:64px;border-radius:50%;border:var(--line);box-shadow:var(--pop-sm);overflow:hidden;background:var(--lilac);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--ink)}
 .av img{width:100%;height:100%;object-fit:cover}
@@ -97,6 +97,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .err .btn{margin-top:18px}
 footer{border-top:1.5px solid rgba(25,21,34,.12);padding:20px max(5vw,18px);font-size:13px;opacity:.7;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:inherit}
+i.lg{font-style:normal}
+@media(max-width:520px){.lg{display:none}.bar span{font-size:12px;padding:5px 10px}.btn{white-space:normal;text-align:center;max-width:100%;padding:12px 22px;line-height:1.25}}
 </style>
 </head>
 <body>
@@ -140,7 +142,7 @@ function render(d){
   const av=d.avatar?`<img src="${esc(d.avatar)}" alt="">`:esc((d.handle||'?')[0].toUpperCase());
   $('#app').innerHTML=`
   <section class="top"><div class="grain"></div><div class="dots"></div><div class="wrap">
-    <div class="bar"><a href="https://www.mindvalley.com/" aria-label="Mindvalley"><img src="/brand/mindvalley-wordmark-white.png" alt="Mindvalley"></a><span>Social Media Summit · 8–10 Jan · Virtual</span></div>
+    <div class="bar"><a href="https://www.mindvalley.com/" aria-label="Mindvalley"><img src="/brand/mindvalley-wordmark-white.png" alt="Mindvalley"></a><span><i class="lg">Social Media </i>Summit · 8–10 Jan<i class="lg"> · Virtual</i></span></div>
     <div class="who"><div class="av">${av}</div><div><div style="font-weight:600">${d.handle?'@'+esc(d.handle):'Your account'}</div></div><span class="score">${sc}/100</span></div>
     <h1>Your full fix. <em>All eight.</em></h1>
     <p>${ready?esc(rep.intro):esc(R.headline)}</p>
@@ -159,7 +161,7 @@ function render(d){
     :`<div class="wait"><div class="spin"></div><p><b>Writing your full report...</b><br>About 30 seconds. You can stay here, or find it in your inbox.</p></div><div class="list" style="padding-top:10px"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`}
     ${ready?`<section class="summit"><span class="tag2">Free · Virtual</span><h2>Fix the rest <em>live.</em></h2>
       <p>Mindvalley Social Media Summit · <b>8–10 January</b> · virtual and free. Live from 9am Dubai / 5am London each day, with a replay timed for the Americas.</p>
-      <div class="faces2">${[...new Map(d.checks.filter(c=>c.photo).map(c=>[c.speaker,c])).values()].map(c=>`<span><img src="${esc(c.photo)}" alt="">${esc(c.speaker.split(' ')[0])}</span>`).join('')}</div>
+      <div class="faces2">${[...new Set(d.checks.map(c=>c.photo).filter(Boolean))].map(u=>{const n=(u.split('/').pop()||'').split('-')[0];return `<span><img src="${esc(u)}" alt="">${esc(n.charAt(0).toUpperCase()+n.slice(1))}</span>`}).join('')}</div>
       <a class="btn" id="summitbtn" href="https://www.mindvalley.com/summit/socialmedia?utm_source=ig_audit&utm_medium=report&utm_campaign=sms2027" target="_top">Claim my free Summit seat →</a></section>`:''}
     ${ready&&d.offer?`<section class="vip" id="offer"><div class="grain"></div><span class="tag">${d.offer.active?'One-time offer':'The 7-Figure Creator'}</span>
       <h2>Turn followers into revenue. <em>For life.</em></h2>

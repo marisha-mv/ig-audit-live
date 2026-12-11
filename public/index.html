@@ -47,7 +47,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing
 .land .dots.b{inset:-60px auto auto -60px;width:340px;height:340px;color:var(--lilac)}
 .top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:20px max(5vw,18px)}
 .top img{height:20px;display:block}
-.top span{font-size:14px;font-weight:600;border:1.5px solid rgba(251,247,240,.6);border-radius:999px;padding:6px 14px}
+.top span{white-space:nowrap;font-size:14px;font-weight:600;border:1.5px solid rgba(251,247,240,.6);border-radius:999px;padding:6px 14px}
 .hero{position:relative;z-index:3;align-self:center;max-width:980px;margin:0 auto;padding:10px max(5vw,18px) 40px;text-align:center}
 .kick{display:inline-flex;gap:8px;align-items:center;background:var(--butter);color:var(--ink);border:var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;box-shadow:var(--pop-sm);transform:rotate(-2deg);margin-bottom:22px}
 .hero h1{font-weight:500;font-size:clamp(44px,8.4vw,112px);line-height:.95;letter-spacing:-.045em;margin:0;text-wrap:balance}
@@ -95,7 +95,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing
 .story{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--ink);transition:background .6s var(--ease)}
 .story .dots{inset:0;color:rgba(251,247,240,.5);opacity:.08}
 .stage{container-type:inline-size;position:relative;width:min(440px,100vw);height:min(880px,100dvh);border-radius:34px;overflow:hidden;border:var(--line);box-shadow:10px 10px 0 rgba(0,0,0,.35)}
-@media(max-width:520px){.stage{width:100vw;height:100dvh;border-radius:0;border:0;box-shadow:none}}
+@media(max-width:520px){.lg{display:none}.top span{font-size:12.5px;padding:5px 11px}.btn{white-space:normal;text-align:center;line-height:1.25}.stage{width:100vw;height:100dvh;border-radius:0;border:0;box-shadow:none}}
 /* wide but short windows (laptops, embedded frames): keep the card, use the full height */
 @media(min-width:521px) and (max-height:900px){.stage{height:calc(100dvh - 24px);width:min(440px,calc((100dvh - 24px)*.56),100vw);min-width:340px;border-radius:26px}}
 .bars{position:absolute;top:14px;left:14px;right:14px;z-index:9;display:flex;gap:4px}
@@ -166,8 +166,8 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing
 .ph .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:12px -14px 0}
 .ph .gr div{aspect-ratio:3/4;background:#eee;overflow:hidden}.ph .gr img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .shotimg{display:block;width:calc(100% + 28px);margin:-16px -14px 0}
-.ph [data-el]{position:relative}
-.circ{position:absolute;top:-10px;left:-12px;width:calc(100% + 24px);height:calc(100% + 20px);pointer-events:none;z-index:3;overflow:visible}
+.ph [data-el]{position:relative}.ph [data-el="name"]:has(.circ),.ph [data-el="link"]:has(.circ){display:table;max-width:100%;margin:4px 0 10px}.ph [data-el="bio"]:has(.circ){margin:6px 0 10px}
+.circ{position:absolute;top:-9px;left:-18px;width:calc(100% + 36px);height:calc(100% + 18px);pointer-events:none;z-index:3;overflow:visible}
 .circ path{fill:none;stroke:var(--coral);stroke-width:4;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600}
 .scr.on .circ path{animation:draw 1s .5s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -232,6 +232,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing
 .em .btn{min-height:46px;padding:0 18px;font-size:15px;box-shadow:none}
 .gm{min-height:1.3em;font-size:14px;margin-top:10px;font-weight:600}
 .again{background:none;border:0;padding:0;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-top:16px;justify-self:start}
+i.lg{font-style:normal}
 </style>
 </head>
 <body>
@@ -239,7 +240,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing
 <!-- ================= LANDING ================= -->
 <main class="land" id="land">
   <div class="grain"></div><div class="dots"></div><div class="dots b"></div>
-  <div class="top"><a href="https://www.mindvalley.com/" aria-label="Mindvalley"><img src="/brand/mindvalley-wordmark-white.png" alt="Mindvalley"></a><span>Social Media Summit · 8–10 Jan · Virtual</span></div>
+  <div class="top"><a href="https://www.mindvalley.com/" aria-label="Mindvalley"><img src="/brand/mindvalley-wordmark-white.png" alt="Mindvalley"></a><span><i class="lg">Social Media </i>Summit · 8–10 Jan<i class="lg"> · Virtual</i></span></div>
 
   <span class="sticker s1"><i>♥</i> 2,418 likes</span>
   <span class="sticker s2">“where do I book?” 💬</span>
@@ -464,7 +465,7 @@ function resultsReady(){
       <div class="k in">Here's the thing</div>
       <h2 class="in">Knowing your leaks is easy. <em>Fixing them is the work.</em></h2>
       <p class="s in">The people who fixed this at scale teach it live, 8–10 January. Three days, virtual, free.</p>
-      <div class="faces in">${[...new Map(checks.map(c=>[c.speaker,c.photo])).values()].slice(0,6).map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div>`},
+      <div class="faces in">${[...new Set(checks.map(c=>c.photo).filter(Boolean))].slice(0,6).map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div>`},
     {bg:'bg-paper',html:`
       <div class="k in">Social Media Summit · 8–10 Jan · Virtual</div>
       <h2 class="in" style="font-size:clamp(30px,9.2cqi,40px)">${scored.filter(r=>r.id!==fx.id).slice(0,3).every(r=>r.score>=7)?'Good isn\'t viral. <em>Your next level, taught live.</em>':'Your fixes, <em>taught live.</em>'}</h2>
@@ -507,7 +508,7 @@ function showDone(handle,offer){
     <p class="s in">Every fix for ${esc(handle?'@'+handle:'your account')}, with the text to paste today. The Summit speakers go deeper on each one, live 8–10 January.</p>
     <div class="in" style="display:grid;gap:12px;margin-top:26px">
       <a class="btn" id="openReport" href="${url}">Open my full report →</a>
-      <a class="btn light" id="joinSummit" href="${SUMMIT_URL}${ref?'&ref='+encodeURIComponent(ref):''}" target="_top">Claim my free Summit seat · 8–10 Jan</a>
+      <a class="btn light" id="joinSummit" href="${SUMMIT_URL}${ref?'&ref='+encodeURIComponent(ref):''}" target="_top">Claim my free Summit seat<i class="lg"> · 8–10 Jan</i></a>
       ${shareIdx>=0?'<button class="btn light" id="shareAgain" type="button">Share my score</button>':''}
     </div>
     ${offer?offerCard(offer):''}
@@ -583,7 +584,7 @@ async function makeCard(sc,headline,handle,p){
   // sticker
   x.save();x.translate(90,1560);x.rotate(-0.04);x.fillStyle='#191522';roundRect(x,10,10,640,140,70);x.fill();x.fillStyle='#EFF6B1';roundRect(x,0,0,640,140,70);x.fill();x.lineWidth=6;x.stroke();
   x.fillStyle='#191522';x.font='700 54px "DM Sans"';x.fillText("What's yours? →",50,90);x.restore();
-  x.font='500 40px "DM Sans"';x.fillStyle='#191522';x.fillText(shareUrl().replace(/^https?:\/\/(www\.)?/,''),90,1800);
+  {const u=shareUrl().replace(/^https?:\/\/(www\.)?/,'');let fs=40;x.font=`500 ${fs}px "DM Sans"`;while(x.measureText(u).width>900&&fs>22){fs--;x.font=`500 ${fs}px "DM Sans"`}x.fillStyle='#191522';x.fillText(u,90,1800);}
   cardBlob=await new Promise(r=>c.toBlob(r,'image/png'));
   return URL.createObjectURL(cardBlob);
 }
